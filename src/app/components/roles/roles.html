@@ -1,0 +1,92 @@
+<!-- to display in the tabel format -->
+<div class="row">
+    <div class="col-12">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Sr No</th>
+                    <th>Role Name</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let role of roleList; let srno = index">
+                    <td>{{srno +1 }}</td>
+                    <td>{{role.role}}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+<!-- this is for displaying the roles using *ngFor -->
+<!-- <div class="row">
+    <div class="col-4">
+        <ul>
+            <li *ngFor=" let item of roleList">Role Name : {{item.role}}</li>
+        </ul>
+    </div>
+    <div class="col-4">
+        <select>
+            <option *ngFor = "let role of roleList" [value]="role.roleId">{{role.role}}</option>
+        </select>
+    </div>
+</div> -->
+
+
+
+
+
+
+
+
+
+<!-- <p>roles works!</p>
+<div class="row"> 
+    <div class="col-3">
+        <p>First Name: {{firstName}}</p>
+    </div>
+    <div class="col-3">
+        <p>Angular Version: {{angularVersion}}</p>
+    </div>
+    <div class="col-3">
+        <p>Version: {{version}}</p>
+    </div>
+
+    <div class="col-3">
+        <p>Select State: {{selectState}}</p>
+    </div>
+</div>
+<div class="row">
+    <div class="col-3">
+        <input type="text" value="{{firstName}}" class="form-control" />
+        </div>
+
+        <div class="col-3">
+        <input type="text" [(ngModel)]="firstName"/>
+        </div>
+
+        <div class="col-3">
+        <input type="{{inputType}}" />
+    </div>
+
+     <div class="col-3">
+        <select [(ngModel)]="selectState" >
+            <option value="KA">KA</option>
+            <option value="MH">MH</option>
+            <option value="Goa">Goa</option>
+        </select>
+    </div>
+
+    <div class="row">
+    <div class="col-3">
+        <button class="btn btn-success" (click)="showAlert()">Show Alert</button>
+    </div>
+</div>
+ -->
