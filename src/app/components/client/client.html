@@ -1,1 +1,128 @@
-<p>client works!</p>
+<div class="row">
+  <!-- Left side: Client List -->
+  <div class="col-8">
+    <div class="card">
+      <div class="card-header bg-success text-white">
+        Client List
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-12">
+            <table class="table table-bordered">
+              <thead class="table-success">
+                <tr>
+                  <th>Sr No</th>
+                  <th>Person Name</th>
+                  <th>Company Name</th>
+                  <th>Contact No</th>
+                  <th>City</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (item of clientList; track $index) {
+                <tr>
+                  <td>{{ $index + 1 }}</td>
+                  <td>{{ item.contactPersonName }}</td>
+                  <td>{{ item.companyName }}</td>
+                  <td>{{ item.contactNo }}</td>
+                  <td>{{ item.city }}</td>
+                  <td class="btn btn-primary" (click)="onUpdateClient(item)">Update</td>
+                  <td class="btn btn-danger" (click)="onDeleteClient(item.clientId)">Delete</td>
+                </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right side: New Client Form -->
+  <div class="col-4">
+    <div class="card">
+      <div class="card-header bg-success text-white">
+        New Client List
+      </div>
+      <div class="card-body">
+
+        <form #form = "ngForm">
+
+            <div class="row">
+          <div class="col-6">
+            <label>Person Name</label>
+            <input type="text" #personName="ngModel" minlength="2" required [(ngModel)]="clientObj.contactPersonName" class="form-control" name = "contactPersonName" />
+            @if (personName.touched) {
+              <div class="text-danger">
+                @if (personName.errors?.['required']) {
+                    <span>Person Name is required</span>
+                }
+                @if (personName.errors?.['minlength']){
+                    <span>Name must be at least 6 characters</span>
+                }
+              </div>
+            }
+          </div>
+
+          <div class="col-6">
+            <label>Company Name</label>
+            <input type="text" [(ngModel)]="clientObj.companyName" class="form-control" name = "companyName" />
+          </div>
+
+          <div class="col-6">
+            <label>Contact No</label>
+            <input type="text" [(ngModel)]="clientObj.contactNo" class="form-control" name = "contactNo" />
+          </div>
+
+          <div class="col-6">
+            <label>City</label>
+            <input type="text" [(ngModel)]="clientObj.city" class="form-control" name = "city" />
+          </div>
+
+          <div class="col-6">
+            <label>State</label>
+            <input type="text" [(ngModel)]="clientObj.state" class="form-control" name = "state" />
+          </div>
+
+          <div class="col-6">
+            <label>Pin Code</label>
+            <input type="text" [(ngModel)]="clientObj.pincode" class="form-control" name = "pincode" />
+          </div>
+
+          <div class="col-6">
+            <label>Address</label>
+            <textarea [(ngModel)]="clientObj.address" class="form-control" name = "address"></textarea>
+          </div>
+
+          <div class="col-6">
+            <label>Employee Strength</label>
+            <input type="text" [(ngModel)]="clientObj.employeeStrength" class="form-control" name = "employeeStrength" />
+          </div>
+
+          <div class="col-6">
+            <label>GST No</label>
+            <input type="text" [(ngModel)]="clientObj.gstNo" class="form-control" name = "gstNo" />
+          </div>
+
+          <div class="col-6">
+            <label>Reg No</label>
+            <input type="text" [(ngModel)]="clientObj.regNo" class="form-control" name = "regNo" />
+          </div>
+        </div>
+
+        <div class="row pt-3">
+          <div class="col-6">
+            <button class="btn btn-secondary w-100" >Reset</button>
+          </div>
+          <div class="col-6">
+            <button class="btn btn-primary w-100" [disabled]="!form.valid" (click)="onSaveClient()">{{clientObj.clientId != 0 ? "Update Client" : "Save Client"}}</button>
+          </div>
+        </div>
+        </form>
+
+        
+      </div>
+    </div>
+  </div>
+</div>
