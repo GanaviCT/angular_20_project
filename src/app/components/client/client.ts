@@ -3,14 +3,18 @@ import { ClientClass } from '../../modal/class/ClientClass';
 import { FormsModule } from '@angular/forms';
 import { ClientService } from '../../services/client-service';
 import { APIResponseModal } from '../../modal/interface/role';
+import { AsyncPipe, DatePipe, JsonPipe, UpperCasePipe } from '@angular/common';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-client',
-  imports: [FormsModule],
+  imports: [FormsModule, DatePipe, JsonPipe, AsyncPipe],
   templateUrl: './client.html',
   styleUrl: './client.css'
 })
 export class Client implements OnInit {
+
+  currentDate: Date = new Date(); 
 
   //create instance of ClientClass
   clientObj: ClientClass = new ClientClass();
@@ -18,8 +22,11 @@ export class Client implements OnInit {
 
   clientService = inject(ClientService);
 
+  userList$: Observable<any>= new Observable<any>;
+
   ngOnInit(): void {
       this.loadClient();
+      this.userList$ = this.clientService.getAllUser();
   }
 
   loadClient() {
