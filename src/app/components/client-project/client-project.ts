@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ClientService } from '../../services/client-service';
 import { APIResponseModal, Employee } from '../../modal/interface/role';
@@ -36,9 +36,16 @@ export class ClientProject implements OnInit {
   clientList: ClientClass[] = [];
   employeeList: Employee[] = [];
 
+
+  firstName = signal("Angular_18");
+
   ngOnInit(): void {
     this.getAllClients();
     this.getAllEmployee();
+  }
+
+  changeFName() {
+    this.firstName.set("reactive form");
   }
 
   getAllClients() {

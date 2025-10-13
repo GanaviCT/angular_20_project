@@ -10,16 +10,16 @@ export const routes: Routes = [
         redirectTo: 'master',
         pathMatch: 'full'
     },
-    {
-        path: 'master', component: Master
-    },
+    // {
+    //     path: 'master', component: Master
+    // },
     {
         path: 'employee', component: Employee
     },
-    {
-        path: 'client', component: Client
-    },
-    {
-        path: 'clientProject', component: ClientProject
-    }
+    // {
+    //     path: 'client', component: Client
+    // },
+    // {
+    //     path: 'clientProject', component: ClientProject
+    // }
 ];
